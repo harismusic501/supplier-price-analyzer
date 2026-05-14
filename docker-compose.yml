@@ -1,0 +1,86 @@
+# =============================================================================
+# Supplier Price Analyzer — Docker Compose
+# =============================================================================
+#
+# NOTE: If Ollama is already running on your Mac host (recommended), set:
+#   OLLAMA_HOST=http://host.docker.internal:11434
+# in your .env file and comment out / remove the `ollama` service below.
+# This avoids running a second Ollama instance inside Docker.
+#
+# =============================================================================
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # Application container
+  # ---------------------------------------------------------------------------
+  app:
+    build: .
+    container_name: supplier-price-app
+    env_file:
+      - .env
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - supplier-net
+    stdin_open: true
+    tty: true
+    # Run via: docker compose exec app python app/main.py process --input ./input/weekly_2026_05_14
+    command: ["tail", "-f", "/dev/null"]   # keep container alive
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: supplier-price-postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    networks:
+      - supplier-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---------------------------------------------------------------------------
+  # Ollama (optional — comment out if using Ollama on Mac host)
+  # To use Mac-hosted Ollama: set OLLAMA_HOST=http://host.docker.internal:11434
+  # ---------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: supplier-price-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - supplier-net
+
+# ---------------------------------------------------------------------------
+# Volumes
+# ---------------------------------------------------------------------------
+volumes:
+  pg_data:
+  ollama_data:
+
+# ---------------------------------------------------------------------------
+# Networks
+# ---------------------------------------------------------------------------
+networks:
+  supplier-net:
+    driver: bridge

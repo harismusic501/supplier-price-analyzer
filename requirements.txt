@@ -1,0 +1,24 @@
+# Document processing
+pandas==2.2.2
+openpyxl==3.1.2
+pdfplumber==0.11.0
+pdf2image==1.17.0
+
+# OCR
+easyocr==1.7.1
+setuptools
+
+# Database
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9
+
+# Validation & config
+pydantic==2.7.1
+pydantic-settings==2.3.4
+python-dotenv==1.0.1
+
+# HTTP client
+requests==2.32.2
+
+# CLI
+click==8.1.7

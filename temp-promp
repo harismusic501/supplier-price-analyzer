@@ -1,0 +1,85 @@
+
+
+role:
+archetecture
+python expert
+AI expert
+
+action:
+read instructions fiels in this folder
+this expain project plan, sample date in instructions/sample-doc
+
+you need to plan your project build first based in this and creat your instrction plan in in some md files and put it in instructions/copilot-plan
+
+it could be like:
+
+instructions/copilot-plan/
+├── 01-project-overview.md
+├── 02-architecture-principles.md
+├── 03-data-extraction-rules.md
+├── 04-llm-prompt-engineering.md
+├── 05-validation-rules.md
+├── 06-error-handling-strategy.md
+├── 07-processing-flow.md
+├── 08-local-development-setup.md
+├── 09-future-enhancements.md
+├── 10-non-functional-requirements.md
+├── technical-requirements.md
+└── database-design.md
+
+so on, this is just an idea but you can change as it is suitable to you.
+
+finally create a copilot prompt instrction md and add prompt instrction so that i can give promp to u to create this project here in this folder.
+
+all project shoud create under this folder - supplier-price-analyzer
+
+
+my macbook has got these already:
+python@3.14
+docker destop
+ollama version is 0.17.7
+ollama pull qwen2.5:7b - installed 
+
+
+any question? any more information need?
+
+------
+
+
+inputs - input/weekly_2026_05_13
+outout - output/reports/cheapest_2026-05-13.xlsx
+
+command :
+docker compose exec app python app/main.py process --input ./input/weekly_2026_05_13
+docker compose exec app python app/main.py report --date 2026-05-13
+
+above i have given inputs files screenshots and out put files screen shots.
+
+in the inputs 5 items in one doc and 5 items in secoand doc.
+system shoud extact all to db first then should find the command on each then should get the least price on common and should put into the output list , then it should add all other item that are uncommon and should add that also in the  output doc. so that i can find the all item that are common and cheap out of it and all other other uncommand and it price and supplier info as well.
+
+got it ? any question ?
+fix this error.
+
+this should work even if i add more document and more command item for all scenario it should work.
+
+
+
+
+
+-------
+
+
+
+now I need to from poc app to prodection data.
+
+new production sample data file pdf and image file added in instructions/new-sample-doc.
+
+you need to compare these file and this project and
+need to change the db table struction date retrival.
+
+
+
+
+
+
